@@ -1,0 +1,51 @@
+# Installed dependencies / build output
+node_modules/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.test-results/
+.test-temp/
+coverage/
+# Secrets and local configuration
+.env
+.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.credentials
+.aws/
+.codex/
+.offline-archive/
+# IDE / OS / temporary output
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.pid
+*.db
+*.sqlite3
+*.dump
+npm-debug.log*
+
+# Optional extracted originals are already preserved in docs/frontend-offline.zip
+/frontend/Axo.html
+/frontend/maestro.html

@@ -1,0 +1,578 @@
+/* Mejoras de UX sobre Axo.html (se carga después del CSS del bundle). */
+
+/* ---------- #5 Barras de avance visibles (diagnóstico y XP) ---------- */
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1px #394667;
+  overflow: hidden;
+  color: #67e8f9; /* Firefox usa color para la barra si no hay ::-moz-progress-bar */
+}
+progress::-webkit-progress-bar {
+  background: #0b1020;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #394667;
+}
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  border-radius: 999px;
+  transition: width 0.4s ease-out;
+}
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  border-radius: 999px;
+}
+
+/* ---------- #6 Tarjetas de categoría con apariencia clicable ---------- */
+a.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+a.module-card .module-symbol {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+a.module-card p {
+  flex: 1;
+}
+a.module-card::after {
+  content: "Practicar →";
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: #28335c;
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+a.module-card:hover,
+a.module-card:focus-visible {
+  border-color: #67e8f9;
+  background-color: #141d36;
+  transform: translateY(-2px);
+}
+a.module-card:hover::after,
+a.module-card:focus-visible::after {
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  color: #0b1020;
+}
+a.module-card:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* ---------- #3 Acceso de maestro fuera del menú del alumno ---------- */
+.header-content {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+}
+.header-content .header-wallet {
+  margin-left: auto;
+}
+.teacher-entry {
+  margin-left: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b8c4da;
+  text-decoration: none;
+  border: 1px solid #394667;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+}
+.teacher-entry:hover {
+  color: #f8fafc;
+  border-color: #67e8f9;
+}
+.teacher-entry:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* ---------- #2 Espacio para el botón flotante, así nunca tapa el final ---------- */
+body {
+  padding-bottom: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.module-card,
+  a.module-card::after,
+  progress::-webkit-progress-value {
+    transition: none;
+  }
+  a.module-card:hover,
+  a.module-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* ---------- Animaciones del ajolote original (el SVG que pinta la app) ----------
+   Mismo lenguaje que mascots/*.svg. Se animan piezas del SVG sin cambiarlo, así
+   que los colores y accesorios de la tienda se conservan. */
+svg.mascot {
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: axo-breathe 3.2s ease-in-out infinite;
+}
+svg.mascot > * {
+  transform-box: fill-box;
+}
+svg.mascot > circle {
+  /* ojos */
+  transform-origin: 50% 50%;
+  animation: axo-blink 4.6s infinite;
+}
+svg.mascot > g[data-gill-style] {
+  transform-origin: 50% 60%;
+  animation: axo-gills 3.2s ease-in-out infinite;
+}
+svg.mascot > path:first-of-type {
+  /* cola */
+  transform-origin: 0% 80%;
+  animation: axo-tail 2.6s ease-in-out infinite;
+}
+svg.mascot[aria-label*="feliz"] {
+  animation: axo-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+svg.mascot[aria-label*="confundido"],
+svg.mascot[aria-label*="pista"] {
+  transform-origin: 50% 90%;
+  animation: axo-nod 0.8s ease-in-out 2;
+}
+svg.mascot[aria-label*="concentrado"] {
+  transform-origin: 50% 90%;
+  animation: axo-ponder 2.8s ease-in-out infinite;
+}
+svg.mascot > text {
+  transform-origin: 50% 50%;
+  animation: axo-pop 1.2s ease-in-out 3;
+}
+@keyframes axo-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+@keyframes axo-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes axo-gills { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.05) translateY(-1px); } }
+@keyframes axo-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+@keyframes axo-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: scale(1.04, 0.95); } 45% { transform: translateY(-16px) scale(0.98, 1.03); } 75% { transform: scale(1.03, 0.97); } }
+@keyframes axo-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(4deg) translateY(2px); } 60% { transform: rotate(-2deg); } }
+@keyframes axo-ponder { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(-4deg); } }
+@keyframes axo-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  svg.mascot,
+  svg.mascot > * {
+    animation: none !important;
+  }
+}
+
+/* ---------- Diagnóstico: "Todavía no lo sé" ----------
+   Acción secundaria clara: no compite con las opciones, pero se ve. */
+.route-unsure {
+  margin-top: 0.75rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  color: #e9e3ff;
+  background: transparent;
+  border: 1px dashed #7c6bd6;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  text-align: left;
+}
+.route-unsure:hover {
+  background: #1d1840;
+  border-style: solid;
+}
+.route-unsure:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.route-unsure-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: #b8c4da;
+}
+
+/* ---------- Inicio: duración y pasos ---------- */
+.hero-meta {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #67e8f9;
+}
+.route-steps {
+  list-style: none;
+  counter-reset: paso;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.route-steps li {
+  counter-increment: paso;
+  background: #121a33;
+  border: 1px solid #2b3658;
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: #b8c4da;
+  line-height: 1.4;
+}
+.route-steps strong {
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+.route-steps strong::before {
+  content: counter(paso);
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  color: #0b1020;
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  .route-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Restablecer: acción destructiva, separada y en rojo ---------- */
+.button.progress-reset {
+  margin-top: 1.5rem;
+  background: transparent;
+  color: #fca5a5;
+  border: 1px solid #7f1d1d;
+  font-weight: 600;
+}
+.button.progress-reset:hover {
+  background: #2a0f14;
+  color: #fecaca;
+}
+
+/* =========================================================
+   ui/feedback.js: reacción en la respuesta, XP/nivel y resultados
+   ========================================================= */
+
+/* ---------- Respuesta correcta / incorrecta ---------- */
+[data-axo-fb="right"] {
+  border-color: #4ade80 !important;
+  background-color: #12321f !important;
+  color: #dcfce7 !important;
+  opacity: 1 !important;
+  animation: axo-fb-pop 0.45s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+[data-axo-fb="wrong"],
+[data-axo-fb="wrong-rest"] {
+  border-color: #fbbf24 !important;
+  background-color: #2e2410 !important;
+}
+[data-axo-fb="wrong"] {
+  animation: axo-fb-shake 0.42s ease-in-out;
+}
+.route-option[data-axo-fb],
+.hunt-word[data-axo-fb] {
+  position: relative;
+}
+.route-option[data-axo-fb="right"]::after {
+  content: "✓ ¡Correcto!";
+  float: right;
+  font-weight: 700;
+  color: #4ade80;
+}
+.route-option[data-axo-fb="wrong"]::after,
+.route-option[data-axo-fb="wrong-rest"]::after {
+  content: "Intenta otra vez";
+  float: right;
+  font-weight: 600;
+  font-size: 0.9em;
+  color: #fbbf24;
+}
+.hunt-word[data-axo-fb="right"]::after {
+  content: " ✓";
+}
+@keyframes axo-fb-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes axo-fb-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+/* ---------- XP ganado y subida de nivel ---------- */
+.axo-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+}
+.axo-xp-badge {
+  position: fixed;
+  z-index: 80;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #1b1630;
+  font: 800 0.9rem Inter, system-ui, sans-serif;
+  pointer-events: none;
+  animation: axo-xp-float 1.8s ease-out forwards;
+}
+@keyframes axo-xp-float {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  15% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  70% { opacity: 1; transform: translate(-50%, 14px); }
+  100% { opacity: 0; transform: translate(-50%, 22px); }
+}
+.header-wallet[data-axo-pulse] {
+  animation: axo-wallet-pulse 0.7s ease-out;
+}
+@keyframes axo-wallet-pulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.15); color: #fde68a; }
+  100% { transform: scale(1); }
+}
+.axo-levelup {
+  position: fixed;
+  left: 50%;
+  top: 18%;
+  z-index: 95;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: #18223d;
+  border: 1px solid #67e8f9;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+  font-family: Inter, system-ui, sans-serif;
+  animation: axo-levelup-in 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.3);
+}
+.axo-levelup img {
+  width: 120px;
+  height: auto;
+}
+.axo-levelup p {
+  margin: 0;
+}
+.axo-levelup-kicker {
+  color: #67e8f9;
+  font-weight: 700;
+}
+.axo-levelup-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.axo-levelup-text {
+  color: #b8c4da;
+  font-size: 0.9rem;
+}
+.axo-levelup button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font: inherit;
+  font-weight: 700;
+  color: #0b1020;
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.axo-levelup button:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+@keyframes axo-levelup-in {
+  from { opacity: 0; transform: translate(-50%, 20px) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ---------- Resultados del diagnóstico ---------- */
+.axo-results-summary {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #1d1840, #0f2a35);
+  border: 1px solid #394667;
+  animation: axo-results-in 0.5s ease-out;
+}
+.axo-results-summary img {
+  width: 150px;
+  height: auto;
+}
+.axo-results-summary p {
+  margin: 0.35rem 0 0;
+  color: #dbe3f3;
+}
+.axo-results-kicker {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f8fafc !important;
+  margin: 0 !important;
+}
+.axo-results-note {
+  font-size: 0.9rem;
+  color: #c4b5fd !important;
+}
+.axo-results-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.axo-chip {
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.axo-chip.strong { background: #14532d; color: #bbf7d0; }
+.axo-chip.reinforce { background: #3b2a10; color: #fde68a; }
+.axo-chip.unsure { background: #2e1f5c; color: #e9e3ff; }
+@media (max-width: 600px) {
+  .axo-results-summary { grid-template-columns: 1fr; text-align: center; }
+  .axo-results-summary img { justify-self: center; width: 120px; }
+  .axo-results-chips { justify-content: center; }
+}
+@keyframes axo-results-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.route-breakdown li[data-axo-status] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+.route-breakdown li[data-axo-status="strong"] > span:nth-child(2) { color: #86efac; font-weight: 700; }
+.route-breakdown li[data-axo-status="reinforce"] > span:nth-child(2) { color: #fcd34d; font-weight: 700; }
+.axo-skill-bar {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1px #2b3658;
+  overflow: hidden;
+}
+.axo-skill-bar i {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  min-width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  transform-origin: left;
+  animation: axo-bar-grow 0.9s ease-out both;
+}
+li[data-axo-status="strong"] .axo-skill-bar i { background: linear-gradient(90deg, #22d3ee, #4ade80); }
+@keyframes axo-bar-grow { from { transform: scaleX(0); } }
+
+.axo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-axo-fb],
+  .axo-xp-badge,
+  .header-wallet[data-axo-pulse],
+  .axo-levelup,
+  .axo-results-summary,
+  .axo-skill-bar i {
+    animation: none !important;
+  }
+}
+
+/* ---------- Escena de Inicio (ui/hero-scene.js) ---------- */
+.mascot-stage[data-axo-scene] > :not(.axo-scene) {
+  display: none !important;
+}
+.axo-scene {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 6px;
+}
+.axo-scene:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 4px;
+}
+.axo-scene img {
+  width: min(100%, 21rem);
+  height: auto;
+  display: block;
+}
+.axo-scene figcaption {
+  position: relative;
+  max-width: 20rem;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #1b1630;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.axo-scene figcaption::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  border: 9px solid transparent;
+  border-bottom-color: #f8fafc;
+}
+.axo-scene figcaption.in {
+  animation: axo-caption-in 0.35s ease-out;
+}
+@keyframes axo-caption-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .axo-scene figcaption.in { animation: none; }
+}

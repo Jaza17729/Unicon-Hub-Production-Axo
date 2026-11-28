@@ -1,0 +1,28 @@
+/* Adaptation layer: original theme, cards, navigation and mascot assets retained. */
+.connected-main{padding-block:1.5rem 5rem;min-height:70vh}
+.connected-main h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:.5rem 0 1rem}
+.connected-main h2{margin-bottom:.7rem}.connected-main h3{margin-bottom:.4rem}
+.connected-main p{margin:.45rem 0}.connected-main .card{margin-block:1rem}
+.connected-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.connected-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-block:1rem}
+.connected-form{display:grid;gap:.9rem;max-width:42rem}.connected-form label{display:grid;gap:.35rem}
+.connected-form input,.connected-form textarea,.connected-form select,.connected-select{font:inherit;background:var(--surface-raised,var(--raised,#18223d));color:var(--ink,#f8fafc);border:1px solid var(--border,#394667);border-radius:.65rem;padding:.7rem;max-width:100%;min-height:44px}
+.connected-form textarea{min-height:90px}.connected-main button,.connected-header button{font:inherit;border:1px solid var(--border,#394667);cursor:pointer;min-height:44px}
+.connected-main .button,.connected-header .button{border-radius:.65rem;padding:.65rem 1rem;background:var(--mint,#28335c);color:var(--ink,#f8fafc);font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.connected-main .primary{background:linear-gradient(110deg,#c4b5fd,#67e8f9);color:#11152a}
+.connected-main button:disabled{opacity:.55;cursor:wait}.connected-main .option{justify-content:flex-start;text-align:left;width:100%;margin-block:.35rem;white-space:normal}
+.connected-main .option[aria-pressed=true]{border:2px solid var(--cyan,#22d3ee);background:var(--mint,#28335c)}
+.connected-notice{border-left:4px solid var(--cyan,#22d3ee);background:var(--surface-raised,var(--raised,#18223d));padding:.9rem;border-radius:.4rem;margin:1rem 0}
+.connected-error{border-color:#fbbf24;color:#fef3c7}.connected-success{border-color:#4ade80}
+.connected-header{border-bottom:1px solid var(--border,#394667);background:var(--surface,#0f1629)}
+.connected-header .header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-block:.8rem}
+.connected-header nav{display:flex;gap:.4rem;overflow-x:auto;padding-block:.5rem}.connected-header nav a{white-space:nowrap;color:var(--ink,#f8fafc);padding:.6rem;text-decoration:none;border-radius:.5rem;min-height:44px}
+.connected-header nav a[aria-current=page]{background:var(--mint,#28335c)}
+.connected-header .brand{font-size:1.8rem;font-weight:850;text-decoration:none;color:var(--ink,#f8fafc)}.connected-header .brand span{color:var(--cyan,#22d3ee)}
+.connected-hero{display:grid;grid-template-columns:1fr minmax(130px,220px);gap:1rem;align-items:center}.connected-mascot{max-width:220px;width:100%;height:auto}
+.connected-stats{display:flex;flex-wrap:wrap;gap:1rem}.connected-stat{background:var(--surface-raised,var(--raised,#18223d));padding:1rem;border-radius:.7rem;flex:1;min-width:140px}.connected-stat strong{display:block;font-size:1.8rem}
+.connected-table{overflow:auto}.connected-table table{width:100%;min-width:400px;border-collapse:collapse}.connected-table td,.connected-table th{padding:.7rem;text-align:left;border-bottom:1px solid var(--border,#394667)}
+.connected-main code{overflow-wrap:anywhere}.connected-main pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.connected-muted{color:var(--muted,#b8c4da);font-size:.9rem}
+.connected-main li{margin-block:.5rem}.connected-step{border-left:3px solid var(--violet,#a78bfa);padding-left:1rem;margin:1rem 0}.connected-main progress{width:100%;height:12px;accent-color:var(--cyan,#22d3ee)}
+@media(max-width:550px){.connected-hero{grid-template-columns:1fr}.connected-hero .mascot-stage{max-width:170px;justify-self:center}.connected-header .header-content{gap:.5rem}.connected-main .card{padding:1rem}.connected-main .connected-actions>*{max-width:100%}}
+:focus-visible{outline:3px solid var(--cyan,#22d3ee);outline-offset:3px}

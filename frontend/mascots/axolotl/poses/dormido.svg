@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 224" role="img" aria-label="Axo, un ajolote: dormido" class="anim st-idle pose pose-dormido">
+<title>Axo, un ajolote: dormido</title>
+<style>.anim,.anim *{transform-box:fill-box}
+.char{transform-origin:50% 100%}
+.shadow{transform-origin:50% 50%}
+.eye{transform-origin:50% 50%}
+.st-idle .char{animation:breathe 3.2s ease-in-out infinite}
+.st-idle .eye,.st-encourage .eye{animation:blink 4.6s infinite}
+.sway-l{transform-origin:100% 60%;animation:sway-l 3.2s ease-in-out infinite}
+.sway-r{transform-origin:0% 60%;animation:sway-r 3.2s ease-in-out infinite}
+.sway-tail{transform-origin:0% 80%;animation:sway-r 2.6s ease-in-out infinite}
+.st-thinking .head{transform-origin:50% 90%;animation:ponder 2.8s ease-in-out infinite}
+.st-thinking .dot{animation:dot 1.8s ease-in-out infinite;opacity:.15}
+.st-thinking .dot:nth-of-type(2){animation-delay:.3s}
+.st-thinking .dot:nth-of-type(3){animation-delay:.6s}
+.st-celebrate .char{animation:hop .6s cubic-bezier(.3,.7,.4,1) 2}
+.st-celebrate .shadow{animation:squash .6s cubic-bezier(.3,.7,.4,1) 2}
+.st-celebrate .spark{transform-origin:50% 50%;animation:twinkle .9s ease-in-out 3 both}
+.st-celebrate .spark:nth-of-type(2){animation-delay:.2s}
+.st-celebrate .spark:nth-of-type(3){animation-delay:.4s}
+.st-celebrate .wing-l{transform-origin:100% 20%;animation:flap-l .3s ease-in-out 4}
+.st-celebrate .wing-r{transform-origin:0% 20%;animation:flap-r .3s ease-in-out 4}
+.st-encourage .head{transform-origin:50% 90%;animation:nod .8s ease-in-out 2}
+.st-encourage .heart{transform-origin:50% 50%;animation:pulse 1.2s ease-in-out 3}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes sway-l{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@keyframes sway-r{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes ponder{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-5deg) translateY(-1px)}}
+@keyframes dot{0%,15%{opacity:.15}45%,100%{opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.04,.95)}45%{transform:translateY(-20px) scale(.98,1.03)}75%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes squash{0%,100%{transform:scale(1)}45%{transform:scale(.8);opacity:.7}}
+@keyframes twinkle{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes flap-l{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes flap-r{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(4deg) translateY(2px)}60%{transform:rotate(-2deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}.dot,.spark{opacity:1!important}}
+.pose .wave{transform-box:view-box;transform-origin:207px 172px;animation:wave 1.6s ease-in-out infinite}
+.pose .thumb{transform-box:view-box;transform-origin:207px 172px;animation:thumb 1.8s ease-in-out infinite}
+.pose .bob{animation:bob 2.4s ease-in-out infinite}
+.pose .gear{transform-origin:50% 50%;animation:spin 4s linear infinite}
+.pose .glow{transform-origin:50% 50%;animation:glow 1.6s ease-in-out infinite}
+.pose .rays{animation:rays 1.6s ease-in-out infinite}
+.pose .z{opacity:0;animation:zfloat 3s ease-in-out infinite}
+.pose .z:nth-of-type(2){animation-delay:1s}.pose .z:nth-of-type(3){animation-delay:2s}
+.pose .star-held{transform-origin:50% 50%;animation:twinkle2 1.8s ease-in-out infinite}
+.pose .spark{transform-origin:50% 50%;animation:sparkle 1.6s ease-in-out infinite}
+.pose .spark:nth-of-type(2){animation-delay:.5s}
+.pose .tassel{transform-box:view-box;transform-origin:204px 80px;animation:swing 2.2s ease-in-out infinite}
+.pose-animando .char,.pose-estrella .char,.pose-graduado .char{animation:cheer 1.8s ease-in-out infinite}
+.pose-dormido .char{animation:breathe 4.5s ease-in-out infinite}
+.pose-dormido .head{transform-origin:50% 90%;transform:rotate(4deg)}
+.pose-curioso .head{transform-origin:50% 90%;animation:ponder 2.8s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-12deg)}}
+@keyframes thumb{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.6;transform:scale(1.12)}}
+@keyframes rays{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes zfloat{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-12px)}}
+@keyframes twinkle2{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(14deg)}}
+@keyframes sparkle{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes cheer{0%,55%,100%{transform:translateY(0) scale(1,1)}65%{transform:translateY(0) scale(1.03,.96)}78%{transform:translateY(-10px) scale(.99,1.02)}}
+@media (prefers-reduced-motion:reduce){.pose .z{opacity:1!important}.pose-dormido .head{transform:rotate(4deg)!important}}</style>
+<ellipse class="shadow" cx="162" cy="199" rx="104" ry="11" fill="#b7ddd3"/><g class="char">
+  <g class="sway-tail"><path d="M180 175 Q214 185 246 155 Q244 194 187 194 Z" fill="#f3a3bd"/></g>
+  <ellipse cx="159" cy="171" rx="57" ry="30" fill="#ed96b6"/>
+  <path d="M113 174 Q94 184 108 192 H128 M205 174 Q224 184 210 192 H190" fill="#f8bdd1"/>
+  <g class="head">
+    <g fill="none" stroke="#dc6394" stroke-width="12" stroke-linecap="round">
+      <g class="sway-l"><path d="M100 106 Q73 87 63 58 M94 118 Q62 112 48 89 M96 130 Q69 135 52 122"/></g>
+      <g class="sway-r"><path d="M220 106 Q247 87 257 58 M226 118 Q258 112 272 89 M224 130 Q251 135 268 122"/></g>
+    </g>
+    <rect x="85" y="76" width="150" height="86" rx="43" fill="#ffc5d8"/>
+    <ellipse cx="113" cy="127" rx="10" ry="6" fill="#ea85ad"/>
+    <ellipse cx="207" cy="127" rx="10" ry="6" fill="#ea85ad"/>
+    <path d="M125 111 Q132 117 139 111 M181 111 Q188 117 195 111" fill="none" stroke="#342749" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <ellipse cx="160" cy="128" rx="3" ry="2.5" fill="#342749"/>
+    
+  </g>
+  
+</g>
+<g fill="#a78bfa" font-family="Inter,system-ui,sans-serif" font-weight="800"><text class="z" x="232" y="76" font-size="18">z</text><text class="z" x="248" y="58" font-size="24">z</text><text class="z" x="266" y="38" font-size="30">Z</text></g>
+</svg>

@@ -1,0 +1,4 @@
+# Optional, requires approved schema and isolated test database.
+-r requirements.txt
+psycopg[binary]>=3.2,<4.0
+psycopg-pool>=3.2,<4.0
